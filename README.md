@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskFlow: Full-Stack Kanban & Project Management System
 
-## Getting Started
+TaskFlow is a SaaS-style project management application inspired by tools like Trello and Jira.  
+It demonstrates the ability to handle complex relational data structures using SQL and build highly interactive, modern user interfaces.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Tech Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Frontend & Fullstack Framework:** Next.js (App Router)
+- **Database:** PostgreSQL
+- **ORM:** Prisma ORM (or Drizzle ORM alternative)
+- **State Management:** Zustand
+- **Data Fetching & Caching:** TanStack Query
+- **UI Styling:** Tailwind CSS + shadcn/ui
+- **Drag and Drop:** @hello-pangea/dnd
+- **Authentication:** NextAuth.js or Clerk
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ✨ Key Features
 
-## Learn More
+### 🎯 Drag-and-Drop Interface
 
-To learn more about Next.js, take a look at the following resources:
+Seamless task movement across columns using `@hello-pangea/dnd`, enabling an intuitive Kanban-style workflow.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### ⚡ Optimistic UI Updates
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Instant UI updates while syncing changes in the background using TanStack Query for a smooth user experience.
 
-## Deploy on Vercel
+### 🧠 Complex Relational Data Modeling
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Handles multi-layer relationships including workspaces, boards, columns, and tasks using a normalized SQL schema.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 🔐 Authentication System
+
+Secure authentication and session management using NextAuth.js or Clerk integration.
