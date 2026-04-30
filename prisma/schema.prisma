@@ -7,43 +7,39 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-
-  workspaces WorkspaceMember[]
+  id         String            @id @default(cuid())
+  email      String            @unique
+  name       String?
+  createdAt  DateTime          @default(now())
   tasks      Task[]
+  workspaces WorkspaceMember[]
 }
 
 model Workspace {
-  id        String   @id @default(cuid())
+  id        String            @id @default(cuid())
   name      String
-  createdAt DateTime @default(now())
-
-  members WorkspaceMember[]
-  boards  Board[]
+  createdAt DateTime          @default(now())
+  boards    Board[]
+  members   WorkspaceMember[]
 }
 
 model WorkspaceMember {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   userId      String
   workspaceId String
   role        String
-
-  user      User      @relation(fields: [userId], references: [id])
-  workspace Workspace @relation(fields: [workspaceId], references: [id])
+  user        User      @relation(fields: [userId], references: [id])
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
 
   @@unique([userId, workspaceId])
 }
 
 model Board {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   name        String
   workspaceId String
-
-  workspace Workspace @relation(fields: [workspaceId], references: [id])
-  columns   Column[]
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  columns     Column[]
 }
 
 model Column {
@@ -51,19 +47,17 @@ model Column {
   name    String
   boardId String
   order   Int
-
-  board Board @relation(fields: [boardId], references: [id])
-  tasks Task[]
+  board   Board  @relation(fields: [boardId], references: [id])
+  tasks   Task[]
 }
 
 model Task {
-  id        String   @id @default(cuid())
-  title     String
-  content   String?
-  columnId  String
+  id         String  @id @default(cuid())
+  title      String
+  content    String?
+  columnId   String
   assigneeId String?
-  order     Int
-
-  column   Column @relation(fields: [columnId], references: [id])
-  assignee User?  @relation(fields: [assigneeId], references: [id])
+  order      Int
+  assignee   User?   @relation(fields: [assigneeId], references: [id])
+  column     Column  @relation(fields: [columnId], references: [id])
 }
